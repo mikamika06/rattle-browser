@@ -1,21 +1,11 @@
+#![dialect(Rust)]
+
 use std::io::Read;
 
-#[total]
-fn next(count: u32) -> u32
-    requires { count < 4294967295 }
-    ensures { result ≡ count + 1 }
-{
-    count + 1
-}
-
-#[unconfined]
 fn main() {
     let mut input = String::new();
-    let _ = std::io::stdin().read_to_string(&mut input);
-    let count = match input.trim().parse::<u32>() {
-        Ok(count) if count < u32::MAX => next(count),
-        _ => 0,
-    };
+    std::io::stdin().read_to_string(&mut input).unwrap();
+    let count: i64 = input.trim().parse().unwrap_or(-1);
     println!("Rattle");
-    println!("{count}");
+    println!("{}", count + 1);
 }
