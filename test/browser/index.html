@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>rattle-wasm browser check</title>
+<textarea id="code" rows="12" cols="80"></textarea>
+<pre id="out"></pre>
+<script>
+  const worker = new Worker('worker.js');
+  window.results = [];
+  worker.onmessage = (event) => {
+    window.results.push(event.data);
+    document.querySelector('#out').textContent += JSON.stringify(event.data, null, 1) + '\n';
+  };
+  window.runRattle = (code, input) => worker.postMessage({ code, input });
+</script>

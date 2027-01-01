@@ -1,0 +1,6 @@
+#![dialect(Rust)]
+
+fn main() {
+    let count: u32 = "three";
+    println!("{count}");
+}

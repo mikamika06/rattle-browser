@@ -1,0 +1,33 @@
+{
+  "name": "rattle-browser",
+  "version": "0.1.0",
+  "description": "Unofficial build of the Rattle compiler's front end and rattle-wasm as WebAssembly, to compile and run Rattle programs in a browser",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/rattle.mjs",
+  "exports": {
+    ".": "./src/rattle.mjs",
+    "./global": "./dist/rattle-wasm.global.js"
+  },
+  "files": [
+    "src",
+    "host",
+    "dist",
+    "assets",
+    "licenses",
+    "LICENSE"
+  ],
+  "scripts": {
+    "bundle": "esbuild src/global.mjs --bundle --format=iife --global-name=rattleWasm --target=es2020 --outfile=dist/rattle-wasm.global.js",
+    "test": "node test/run.mjs test/programs/hello.rt test/programs/broken.rt test/programs/panics.rt test/programs/echo.rt::one\\\\ntwo test/programs/floats.rt",
+    "test:browser": "node test/browser/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikamika06/rattle-browser.git"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.66.1"
+  }
+}

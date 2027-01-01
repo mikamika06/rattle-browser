@@ -1,0 +1,8 @@
+#![dialect(Rust)]
+
+fn main() {
+    let numbers = vec![1, 2, 3];
+    let index = numbers.len() + 2;
+    println!("before");
+    println!("{}", numbers[index]);
+}
